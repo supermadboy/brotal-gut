@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import SubTitle from "../components/typo/SubTitle";
 import Text from "../components/typo/Text";
+import PrivacyNotice from "./PrivacyNotice";
 
 const Imprint = () => {
   window.scrollTo({ top: 0 });
@@ -269,6 +270,7 @@ const Imprint = () => {
               </Text>
             </div>
           </div>
+          <PrivacyNotice />
         </div>
       </div>
     </div>

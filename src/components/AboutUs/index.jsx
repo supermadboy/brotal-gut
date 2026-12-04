@@ -90,6 +90,11 @@ export default function AboutUs() {
                     Konditorfachhandel Pfersich, Ulm <sup>(DE)</sup>
                   </Text>
                 </ExternalLink>
+                <ExternalLink href="https://www.fruchthof-konstanz.com/">
+                  <Text className="md:text-smallest-desktop">
+                    Fruchthof Konstanz <sup>(DE)</sup>
+                  </Text>
+                </ExternalLink>
               </div>
             </div>
 
@@ -128,6 +133,24 @@ export default function AboutUs() {
                 <ExternalLink href="https://www.kulturkiosk-schranke.de/">
                   <Text className="md:text-smallest-desktop">
                     Kulturkiosk Schranke e.V.
+                  </Text>
+                </ExternalLink>
+                <ExternalLink href="https://bloggers-kn.de/">
+                  <Text className="md:text-smallest-desktop">
+                    Café Bloggers
+                  </Text>
+                </ExternalLink>
+                <ExternalLink href="https://ottokonstanz.de/">
+                  <Text className="md:text-smallest-desktop">Café Otto</Text>
+                </ExternalLink>
+                <ExternalLink href="https://www.brasserie-ignaz.de/">
+                  <Text className="md:text-smallest-desktop">
+                    Brasserie Ignaz
+                  </Text>
+                </ExternalLink>
+                <ExternalLink href="https://47grad.de/restaurant-konstanz/">
+                  <Text className="md:text-smallest-desktop">
+                    Friedrichs Brasserie, Bar &amp; Lounge
                   </Text>
                 </ExternalLink>
               </div>
