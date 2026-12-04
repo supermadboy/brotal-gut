@@ -1,19 +1,10 @@
-import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import SubTitle from "../components/typo/SubTitle";
 import Text from "../components/typo/Text";
 import PrivacyNotice from "./PrivacyNotice";
 
 const Imprint = () => {
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash === "#datenschutz") {
-      document.getElementById("datenschutz")?.scrollIntoView();
-    } else {
-      window.scrollTo({ top: 0 });
-    }
-  }, [hash]);
+  window.scrollTo({ top: 0 });
 
   return (
     <div className="bg-primary min-h-screen flex flex-col px-4 pb-4 md:px-8 md:pb-8">

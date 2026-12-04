@@ -62,20 +62,12 @@ const Home = () => {
             <Insta />
             <EmailLink mail="info@brotalgut-konstanz.de" />
           </div>
-          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-            <Link
-              to="/impressum"
-              className="text-small bg-primary rounded-full hover:italic focus-visible:italic hover:font-serif focus-visible:font-serif md:text-3xl"
-            >
-              Impressum
-            </Link>
-            <Link
-              to="/impressum#datenschutz"
-              className="text-small bg-primary rounded-full hover:italic focus-visible:italic hover:font-serif focus-visible:font-serif md:text-3xl"
-            >
-              Datenschutz
-            </Link>
-          </div>
+          <Link
+            to="/impressum"
+            className="text-small bg-primary rounded-full hover:italic focus-visible:italic hover:font-serif focus-visible:font-serif md:text-3xl"
+          >
+            Impressum
+          </Link>
         </div>
 
         <Text className="md:hidden">

@@ -3,9 +3,8 @@ import Text from "../components/typo/Text";
 export default function PrivacyNotice() {
   return (
     <section
-      id="datenschutz"
       aria-labelledby="datenschutz-titel"
-      className="scroll-mt-24 border-t pt-4 hyphens-auto md:scroll-mt-32 md:border-t-4"
+      className="border-t pt-4 hyphens-auto md:border-t-4"
     >
       <h2
         id="datenschutz-titel"
