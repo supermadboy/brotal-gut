@@ -5,7 +5,7 @@
 //   VERCEL_API_TOKEN   – Vercel API Token (Settings → Tokens)
 //   EDGE_CONFIG_ID     – die ID deines Edge Configs (z.B. "ecfg_xxxxxxxxxxxx")
 //                        findest du in der Edge Config URL:
-//                        https://vercel.com/dashboard/stores/edge-config/ecfg_xxx/...
+//                        https://vercel.com/dashboard/stores/global-config/ecfg_xxx/...
 
 // ── Rate Limiting (In-Memory, pro Deployment) ────────────
 const attemptLimiter = new Map();
@@ -101,7 +101,7 @@ export default async function handler(req) {
 
     try {
       const vercelRes = await fetch(
-        `https://api.vercel.com/v1/edge-config/${edgeConfigId}/items`,
+        `https://api.vercel.com/v1/global-config/${edgeConfigId}/items`,
         {
           method: "PATCH",
           headers: {
@@ -121,9 +121,10 @@ export default async function handler(req) {
       );
 
       if (!vercelRes.ok) {
-        console.error("Vercel API error:", vercelRes.status);
+        const detail = await vercelRes.text();
+        console.error("Vercel API error:", vercelRes.status, detail);
         return new Response(
-          JSON.stringify({ error: "Failed to update disclaimer" }),
+          JSON.stringify({ error: "Failed to update disclaimer", status: vercelRes.status }),
           { status: 500, headers: { "Content-Type": "application/json" } },
         );
       }
