@@ -1,5 +1,5 @@
 // api/disclaimer.js
-import { get } from "@vercel/edge-config";
+import { get } from "@vercel/global-config";
 
 export default async function handler(req) {
   // kein `res` Parameter
