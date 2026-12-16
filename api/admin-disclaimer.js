@@ -99,26 +99,30 @@ export default async function handler(req) {
       );
     }
 
-    try {
-      const vercelRes = await fetch(
-        `https://api.vercel.com/v1/global-config/${edgeConfigId}/items`,
-        {
-          method: "PATCH",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            items: [
-              {
-                operation: "upsert",
-                key: "disclaimer",
-                value: text ?? "",
-              },
-            ],
-          }),
+    const patchItem = (operation) =>
+      fetch(`https://api.vercel.com/v1/global-config/${edgeConfigId}/items`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
         },
-      );
+        body: JSON.stringify({
+          items: [
+            {
+              operation,
+              key: "disclaimer",
+              value: text ?? "",
+            },
+          ],
+        }),
+      });
+
+    try {
+      // "upsert" scheitert bei fehlendem Key mit 404; update mit Fallback auf create.
+      let vercelRes = await patchItem("update");
+      if (vercelRes.status === 404) {
+        vercelRes = await patchItem("create");
+      }
 
       if (!vercelRes.ok) {
         const detail = await vercelRes.text();
